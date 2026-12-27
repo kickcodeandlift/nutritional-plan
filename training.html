@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Training">
+<meta name="robots" content="noindex, nofollow">
+<title>Training Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0e0e0f; --surface:#1a1a1c; --surface2:#242426;
+    --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.14);
+    --text:#f0efe8; --text2:#8e8d85; --text3:#56554f;
+    --accent:#c8f060; --accent-dim:rgba(200,240,96,0.12);
+    --blue:#60b4f0; --blue-dim:rgba(96,180,240,0.12);
+    --orange:#f0a060; --orange-dim:rgba(240,160,96,0.12);
+    --purple:#b060f0; --purple-dim:rgba(176,96,240,0.12);
+    --radius:14px; --radius-sm:8px;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; padding-bottom:60px; }
+  .page-header { padding:56px 20px 14px; background:linear-gradient(180deg,#1a1a1c 0%,transparent 100%); }
+  .page-title { font-size:26px; font-weight:600; letter-spacing:-.02em; line-height:1.1; }
+  .page-sub { font-size:13px; color:var(--text2); margin-top:4px; }
+  .toggle { display:flex; gap:8px; padding:0 20px 14px; }
+  .tbtn { flex:1; padding:10px 6px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--surface); color:var(--text2);
+    font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500; cursor:pointer; text-align:center; line-height:1.3; }
+  .tbtn.active { background:var(--accent-dim); border-color:var(--accent); color:var(--accent); }
+  .tbtn small { display:block; font-size:10px; opacity:.7; margin-top:2px; }
+  .note { margin:0 20px 14px; padding:12px 14px; border-radius:var(--radius); background:var(--surface); border:1px solid var(--border); font-size:12px; color:var(--text2); line-height:1.5; }
+  .note b { color:var(--text); font-weight:600; }
+  .note.warn { background:var(--orange-dim); border-color:rgba(240,160,96,0.3); color:var(--orange); }
+  .ex-list { padding:0 20px; }
+  .ex { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:10px; overflow:hidden; }
+  .ex-top { display:flex; align-items:center; gap:10px; padding:13px 16px; cursor:pointer; }
+  .ex-num { font-family:'DM Mono',monospace; font-size:11px; color:var(--text3); width:16px; flex-shrink:0; }
+  .ex-main { flex:1; min-width:0; }
+  .ex-name { font-size:14px; font-weight:600; }
+  .ex-last { font-size:11px; color:var(--text3); margin-top:2px; font-family:'DM Mono',monospace; }
+  .pill { font-family:'DM Mono',monospace; font-size:10px; font-weight:500; padding:2px 8px; border-radius:20px; white-space:nowrap; }
+  .p-sets { background:var(--accent-dim); color:var(--accent); }
+  .p-eff { background:var(--purple-dim); color:var(--purple); }
+  .ex-body { display:none; border-top:1px solid var(--border); padding:12px 16px 14px; }
+  .ex.open .ex-body { display:block; }
+  .ex-body .tip { font-size:11px; color:var(--text3); margin-bottom:10px; line-height:1.4; }
+  .row { display:flex; gap:8px; align-items:center; }
+  .row input { flex:1; min-width:0; background:var(--surface2); border:1px solid var(--border2); border-radius:var(--radius-sm); color:var(--text);
+    font-family:'DM Mono',monospace; font-size:14px; padding:10px; text-align:center; }
+  .row span { font-size:12px; color:var(--text2); }
+  .save { background:var(--accent); color:var(--bg); border:none; border-radius:var(--radius-sm); padding:10px 14px; font-weight:600; font-family:'DM Sans',sans-serif; font-size:13px; cursor:pointer; }
+  .hist { margin-top:10px; font-family:'DM Mono',monospace; font-size:11px; color:var(--text2); line-height:1.7; }
+  .hist .best { color:var(--accent); }
+  .ss { margin:-4px 0 10px 26px; font-size:10px; color:var(--blue); font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
+  .sec { padding:0 20px; margin:22px 0 8px; font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--text2); }
+  .rule { margin:0 20px 8px; padding:11px 14px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); font-size:12px; color:var(--text2); line-height:1.5; }
+  .rule b { color:var(--text); }
+  textarea { width:calc(100% - 40px); margin:0 20px; height:90px; background:var(--surface2); color:var(--text); border:1px solid var(--border2); border-radius:var(--radius-sm); font-family:'DM Mono',monospace; font-size:11px; padding:10px; }
+  .btns { display:flex; gap:8px; padding:8px 20px 0; }
+  .btns button { flex:1; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); color:var(--text2); font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; cursor:pointer; }
+  .msg { padding:8px 20px 0; font-size:12px; color:var(--accent); min-height:20px; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="page-title">Training</div>
+  <div class="page-sub" id="sub">3 days a week · 60 min · 6:30 fasted</div>
+</div>
+
+<div class="toggle" id="phase-toggle"></div>
+<div id="phase-note"></div>
+<div class="toggle" id="day-toggle"></div>
+<div id="day-note"></div>
+<div class="ex-list" id="ex-list"></div>
+
+<div class="sec">Rules</div>
+<div class="rule"><b>Effort scale.</b> G7 = 4–6 reps left in the tank · G8 = 2–3 · G9 = 1 · G10 = stop when the next rep would lose form. No forced reps.</div>
+<div class="rule"><b>Progression.</b> When every set reaches the top of the rep range at the stated effort, add the smallest load next session.</div>
+<div class="rule"><b>Left shoulder.</b> Pain above 3/10 or a sharp pinch: swap to the nearest machine or neutral-grip option. No barbell bench.</div>
+<div class="rule"><b>Deload.</b> Week of 15–19 Mar: 2 sets per exercise at G7. Take one earlier if sleep stays under 6 h or lifts drop two sessions in a row.</div>
+<div class="rule"><b>In a deficit.</b> Expect strength to hold, not climb. A main lift down more than 10% over two sessions: add 150–200 kcal on gym days or deload.</div>
+<div class="rule"><b>Rest and timing.</b> Warm up with 2 sets of 15–20 on the first exercise of each muscle. Rest 2–3 min on the first two exercises, 60–90 s on the rest. Over 60 min: drop the last isolation exercise.</div>
+
+<div class="sec">Backup</div>
+<div class="rule">Your log lives on this phone only. Removing the home-screen icon can wipe it, so copy a backup now and then and keep it in Notes.</div>
+<textarea id="bk" placeholder="Backup text appears here. To restore, paste it here and tap Restore."></textarea>
+<div class="btns"><button onclick="doExport()">Copy backup</button><button onclick="doImport()">Restore</button></div>
+<div class="msg" id="msg"></div>
+
+<script>
+const DAYS = {
+  mon: {label:'Mon', sub:'lower · back · arms', ex:[
+    ['Leg press','3 x 6-10','G9'],
+    ['Romanian deadlift','3 x 6-10','G8-G9'],
+    ['Seated leg curl','2 x 10-15','G10'],
+    ['Neutral-grip machine row','3 x 8-12','G9'],
+    ['Flat machine chest press','2 x 8-12','G9'],
+    ['Seated calf raise','3 x 10-15','G10'],
+    ['Overhead cable triceps extension','2 x 10-15','G10','A'],
+    ['Hammer curl, dumbbell or cable rope','2 x 10-15','G10','A'],
+    ['Cable crunch','3 x 10-15','G10'],
+  ]},
+  wed: {label:'Wed', sub:'upper', ex:[
+    ['Incline dumbbell press','3 x 6-10','G9'],
+    ['Pulldown, overhand','3 x 8-12','G9'],
+    ['Single-arm row, neutral grip','3 x 8-12','G9'],
+    ['Dumbbell shoulder press, neutral grip','2 x 8-12','G9'],
+    ['Machine lateral raise','3 x 12-15','G10'],
+    ['Triceps pushdown','3 x 10-15','G10'],
+    ['Cable curl','3 x 10-15','G10'],
+  ]},
+  fri: {label:'Fri', sub:'lower · shoulders', ex:[
+    ['Hack squat (or dumbbell Bulgarian split squat)','3 x 8-12','G9'],
+    ['Hip thrust','3 x 8-12','G9'],
+    ['Lying leg curl','2 x 10-15','G10'],
+    ['Leg extension','2 x 10-15','G10'],
+    ['Pulldown, close neutral grip','3 x 8-12','G9'],
+    ['Pec deck','2 x 12-15','G10','B'],
+    ['Reverse pec deck','2 x 12-15','G10','B'],
+    ['Cable lateral raise','2 x 12-15','G10'],
+    ['Standing or leg-press calf raise','2 x 10-15','G10'],
+  ]},
+};
+const RAMP = {label:'Full body', sub:'Mon · Wed · Fri', ex:[
+  ['Leg press','2 x 10-12','G7'],
+  ['Seated leg curl','2 x 10-12','G7'],
+  ['Flat machine chest press','2 x 10-12','G7'],
+  ['Neutral-grip machine row','2 x 10-12','G7'],
+  ['Pulldown, overhand','2 x 10-12','G7'],
+  ['Machine lateral raise','2 x 12-15','G7'],
+  ['Triceps pushdown','2 x 10-12','G7'],
+  ['Cable curl','2 x 10-12','G7'],
+  ['Seated calf raise','2 x 12-15','G7'],
+]};
+const PHASES = [
+  {id:'walk', label:'Walk', sub:'to 7 Jan', until:'2027-01-08'},
+  {id:'ramp', label:'Ramp', sub:'8 Jan – 5 Feb', until:'2027-02-08'},
+  {id:'main', label:'Program', sub:'from 8 Feb', until:'9999'},
+];
+const PH_NOTE = {
+  walk: '<div class="note warn"><b>Walking only.</b> Long walks, 8–10k steps a day. No gym, sweat or wet head until the clinic clears it (about day 30, 7 Jan).</div>',
+  ramp: '<div class="note"><b>Light full-body ramp, 2 sets each.</b> Effort G7 for 8–17 Jan, G7–G8 for 18–24 Jan, G8 from 25 Jan to 5 Feb, with a third set on legs and back in the last week. No failure, rest-pause or muscle rounds. Log your working loads: they are your baselines for 8 Feb.</div>',
+  main: '<div class="note"><b>Three-day program, about 60 minutes.</b> Hard working sets with a rest day between sessions. Supersets are marked in blue to save time.</div>',
+};
+
+function load(k,f){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):f; }catch(e){ return f; } }
+function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+let LOG = load('tp1_log', {});
+const todayStr = new Date().toISOString().slice(0,10);
+let phase = (PHASES.find(p=>todayStr < p.until) || PHASES[2]).id;
+const dow = new Date().getDay();
+let day = {1:'mon',3:'wed',5:'fri'}[dow] || 'mon';
+
+function drawToggles(){
+  document.getElementById('phase-toggle').innerHTML = PHASES.map(p=>
+    `<button class="tbtn${p.id===phase?' active':''}" onclick="setPhase('${p.id}')">${p.label}<small>${p.sub}</small></button>`).join('');
+  document.getElementById('phase-note').innerHTML = PH_NOTE[phase];
+  const dt = document.getElementById('day-toggle');
+  if (phase==='main') {
+    dt.style.display = 'flex';
+    dt.innerHTML = Object.keys(DAYS).map(k=>
+      `<button class="tbtn${k===day?' active':''}" onclick="setDay('${k}')">${DAYS[k].label}<small>${DAYS[k].sub}</small></button>`).join('');
+  } else dt.style.display = 'none';
+}
+function setPhase(p){ phase=p; render(); }
+function setDay(d){ day=d; render(); }
+
+function esc(s){ return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function est1rm(kg,reps){ return kg*(1+reps/30); }
+
+function render(){
+  drawToggles();
+  const list = document.getElementById('ex-list');
+  if (phase==='walk'){ list.innerHTML=''; return; }
+  const plan = phase==='ramp' ? RAMP : DAYS[day];
+  list.innerHTML = plan.ex.map((e,i)=>{
+    const [name,sets,eff,ss] = e;
+    const h = LOG[name] || [];
+    const last = h.length ? h[h.length-1] : null;
+    const lastTxt = last ? `last ${last.kg} kg × ${last.reps}  (${last.d.slice(5)})` : 'no log yet';
+    const ssTag = ss ? `<div class="ss">Superset ${ss==='A'?'with the next exercise':'with the one above'}</div>` : '';
+    const best = h.reduce((b,x)=> (!b || est1rm(x.kg,x.reps)>est1rm(b.kg,b.reps)) ? x : b, null);
+    const hist = h.slice(-5).reverse().map(x=>{
+      const isBest = best && x===best;
+      return `<div class="${isBest?'best':''}">${x.d} · ${x.kg} kg × ${x.reps}${isBest?' · best':''}</div>`;
+    }).join('');
+    return `<div class="ex" id="ex${i}">
+      <div class="ex-top" onclick="toggleEx(${i})">
+        <div class="ex-num">${i+1}</div>
+        <div class="ex-main"><div class="ex-name">${esc(name)}</div><div class="ex-last">${lastTxt}</div></div>
+        <span class="pill p-sets">${sets}</span><span class="pill p-eff">${eff}</span>
+      </div>
+      ${ssTag}
+      <div class="ex-body">
+        <div class="tip">Log your top working set: load and reps.</div>
+        <div class="row"><input id="kg${i}" type="number" inputmode="decimal" placeholder="kg" value="${last?last.kg:''}"><span>×</span>
+          <input id="rp${i}" type="number" inputmode="numeric" placeholder="reps"><button class="save" onclick="logSet(${i},'${esc(name).replace(/'/g,"\\'")}')">Save</button></div>
+        <div class="hist">${hist}</div>
+      </div></div>`;
+  }).join('');
+}
+function toggleEx(i){ document.getElementById('ex'+i).classList.toggle('open'); }
+function logSet(i,name){
+  const kg = parseFloat(document.getElementById('kg'+i).value);
+  const reps = parseInt(document.getElementById('rp'+i).value,10);
+  if (!(kg>=0) || !(reps>0)) return;
+  (LOG[name] = LOG[name] || []).push({d:todayStr, kg, reps});
+  save('tp1_log', LOG);
+  render();
+  document.getElementById('ex'+i).classList.add('open');
+}
+
+function say(t){ document.getElementById('msg').textContent = t; }
+function doExport(){
+  const ta = document.getElementById('bk');
+  ta.value = JSON.stringify({v:1, saved:todayStr, log:LOG});
+  ta.select();
+  try { navigator.clipboard.writeText(ta.value).then(()=>say('Copied. Paste it into Notes.'), ()=>say('Select the text and copy it manually.')); }
+  catch(e){ say('Select the text and copy it manually.'); }
+}
+function doImport(){
+  try {
+    const d = JSON.parse(document.getElementById('bk').value);
+    if (!d || typeof d.log !== 'object') throw 0;
+    LOG = d.log; save('tp1_log', LOG); render(); say('Restored.');
+  } catch(e){ say('That backup text could not be read.'); }
+}
+render();
+</script>
+</body>
+</html>
