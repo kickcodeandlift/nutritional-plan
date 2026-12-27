@@ -278,8 +278,8 @@
 <script>
 /* ---------- FOOD DATABASE (cereals & garlic rice from labels; others approx.) ---------- */
 const FD = {
-  wpi1:      {name:"1 scoop WPI",                         cal:115, p:26,   c:1,    f:0.5},
-  wpi2:      {name:"2 scoops WPI",                        cal:230, p:52.4, c:2,    f:1},
+  wpi1:      {name:"1 scoop WPI",                         cal:140, p:26,   c:1,    f:0.5},
+  wpi2:      {name:"2 scoops WPI",                        cal:280, p:52.4, c:2,    f:1},
   fibre24:   {name:"24g All-Bran Flakes (wheat or honey almond)", cal:88, p:2.8, c:14.5, f:1.1},
   cnut36:    {name:"36g Crunchy Nut",                     cal:145, p:2.5,  c:29.1, f:1.6},
   cnut20:    {name:"20g Crunchy Nut",                     cal:80,  p:1.4,  c:16.1, f:0.9},
@@ -318,8 +318,8 @@ const FD = {
 const I = (k, name) => name ? Object.assign({}, FD[k], {name}) : FD[k];
 
 const TARGETS = {
-  gym:  {cal:"~2,250", p:"~210", c:"~240", f:"~40–50"},
-  rest: {cal:"~1,900", p:"~200", c:"~170", f:"~40"},
+  gym:  {cal:"~2,350", p:"~210", c:"~240", f:"~40–50"},
+  rest: {cal:"~1,970", p:"~200", c:"~170", f:"~40"},
 };
 
 const lunch = {id:2, title:"Meal 2", time:"~1pm · lunch", options:[
@@ -370,9 +370,9 @@ const plans = {
 /* ---------- GUIDE ---------- */
 const guide = [
   {title:"Daily targets", rows:[
-    {name:"Gym days", note:"Mon · Wed · Fri", dose:"2,250 kcal · 210P", c:"green"},
-    {name:"Rest days", note:"Tue · Thu · Sat · Sun (and every day until the clinic clears training, ~8 Jan)", dose:"1,900 kcal · 200P", c:"green"},
-    {name:"Weekly average", note:"3 gym + 4 rest days. About 0.4 kg a week against your ~2,500 kcal burn. Goal: 88 kg by 30 Apr.", dose:"~2,070 kcal · 204P", c:"green"},
+    {name:"Gym days", note:"Mon · Wed · Fri", dose:"2,350 kcal · 210P", c:"green"},
+    {name:"Rest days", note:"Tue · Thu · Sat · Sun (and every day until the clinic clears training, ~8 Jan)", dose:"1,970 kcal · 200P", c:"green"},
+    {name:"Weekly average", note:"3 gym + 4 rest days. About 0.35 kg a week against your ~2,500 kcal burn. Goal: 88 kg by 30 Apr. WPI counted at 140 kcal and 26 g protein a scoop.", dose:"~2,130 kcal · 204P", c:"green"},
     {name:"Macro split", note:"Gym ≈ 38% protein · 45% carbs · 16% fat. Rest ≈ 44% protein · 38% carbs · 19% fat. Live split shows on the Meals tab.", dot:"purple"},
   ]},
   {title:"Rules", rows:[
