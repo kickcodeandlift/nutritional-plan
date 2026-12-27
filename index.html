@@ -136,6 +136,7 @@
   .supp-dot.blue { background: var(--blue); }
   .supp-dot.orange { background: var(--orange); }
   .supp-dot.purple { background: var(--purple); }
+  .supp-dot.red { background: var(--red); }
   .supp-name { font-size: 14px; font-weight: 500; }
   .supp-note { font-size: 11px; color: var(--text3); margin-top: 1px; line-height: 1.4; }
   .supp-main { flex: 1; min-width: 0; }
@@ -198,11 +199,11 @@
 <div class="page active" id="page-meals">
   <div class="page-header">
     <div class="page-title">Meal Plan</div>
-    <div class="page-sub">Cut · Weeks 1–6 · tap A / B / C to switch</div>
+    <div class="page-sub">Cut · 94 → 88 kg by 30 Apr · tap A / B / C to switch</div>
   </div>
   <div class="day-toggle" id="meal-toggle">
-    <button class="day-btn" data-day="gym" onclick="switchDay('gym')">Gym days<br><span style="font-size:11px;opacity:.7">Mon · Wed · Fri · Sat</span></button>
-    <button class="day-btn" data-day="rest" onclick="switchDay('rest')">Rest days<br><span style="font-size:11px;opacity:.7">Tue · Thu · Sun</span></button>
+    <button class="day-btn" data-day="gym" onclick="switchDay('gym')">Gym days<br><span style="font-size:11px;opacity:.7">Mon · Wed · Fri</span></button>
+    <button class="day-btn" data-day="rest" onclick="switchDay('rest')">Rest days<br><span style="font-size:11px;opacity:.7">Tue · Thu · Sat · Sun</span></button>
   </div>
   <div class="totals-grid">
     <div class="total-card"><div class="total-label">Calories</div><div class="total-value" id="t-cal">—</div><div class="total-target" id="tt-cal"></div></div>
@@ -229,8 +230,8 @@
     <div class="page-sub">Daily protocol</div>
   </div>
   <div class="day-toggle" id="supp-toggle">
-    <button class="day-btn" data-day="gym" onclick="switchSuppDay('gym')">Gym days<br><span style="font-size:11px;opacity:.7">Mon · Wed · Fri · Sat</span></button>
-    <button class="day-btn" data-day="rest" onclick="switchSuppDay('rest')">Rest days<br><span style="font-size:11px;opacity:.7">Tue · Thu · Sun</span></button>
+    <button class="day-btn" data-day="gym" onclick="switchSuppDay('gym')">Gym days<br><span style="font-size:11px;opacity:.7">Mon · Wed · Fri</span></button>
+    <button class="day-btn" data-day="rest" onclick="switchSuppDay('rest')">Rest days<br><span style="font-size:11px;opacity:.7">Tue · Thu · Sat · Sun</span></button>
   </div>
   <div id="supps-list"></div>
 </div>
@@ -239,7 +240,7 @@
 <div class="page" id="page-grocery">
   <div class="page-header">
     <div class="page-title">Grocery List</div>
-    <div class="page-sub">Weekly shop · 4 gym + 3 rest days · tap to check off</div>
+    <div class="page-sub">Weekly shop · 3 gym + 4 rest days · tap to check off</div>
   </div>
   <div class="grocery-header">
     <div class="progress-wrap">
@@ -298,6 +299,7 @@ const FD = {
   pot200:    {name:"200g potato · or 160g frozen fries (skip the oil) · or ½ rice pouch", cal:154, p:4, c:34, f:0.2},
   pot150:    {name:"150g potato · or 130g frozen fries (skip the oil) · or ~90g rice",   cal:116, p:3,    c:26,   f:0.2},
   cor40:     {name:"40g cream of rice (dry)",             cal:145, p:2.5,  c:32,   f:0.3},
+  lindt20:   {name:"2 squares (~20g) Lindt 70% dark chocolate", cal:115, p:2, c:7, f:8},
   pb15:      {name:"15g peanut butter",                   cal:95,  p:4,    c:2,    f:7.5},
   salmon150: {name:"150g salmon (cooked)",                cal:310, p:37,   c:0,    f:18},
   rice150:   {name:"150g cooked rice",                    cal:195, p:4,    c:42,   f:0.4},
@@ -333,10 +335,10 @@ const plans = {
       {label:"C", items:[I('muffin2'), I('wpi1','1 scoop WPI shake')], note:"Muscle Muffins — microwave with water, ready in a minute."},
     ]},
     lunch,
-    {id:3, title:"Meal 3", tag:"Pre-workout", time:"~4–5pm if training after work · or before a morning session", options:[
+    {id:3, title:"Meal 3", time:"~4pm · afternoon (you train fasted in the morning)", options:[
       {label:"A", items:[I('cor40'), I('wpi1'), I('pb15'), I('kiwis')]},
       {label:"B", items:[I('yog170'), I('wpi1'), I('blue150'), I('cnut20')], note:"Yoghurt bowl."},
-      {label:"C", items:[I('muffin2')], note:"Easiest pre-workout — macros almost identical to option A."},
+      {label:"C", items:[I('muffin2')], note:"Easiest option — macros almost identical to option A."},
     ]},
     {id:4, title:"Meal 4", time:"Dinner", options:[
       {label:"A", items:[I('chick180'), I('pot200'), I('veg'), I('oil10')]},
@@ -352,8 +354,8 @@ const plans = {
     ]},
     lunch,
     {id:3, title:"Meal 3", time:"~4pm · office snack", options:[
-      {label:"A", items:[I('wpi1','1 scoop WPI shake'), I('banana'), I('pb15')]},
-      {label:"B", items:[I('wpi1','1 scoop WPI shake'), I('ricecake2'), I('pb15')]},
+      {label:"A", items:[I('wpi1','1 scoop WPI shake'), I('banana'), I('lindt20')], note:"Banana or 2 kiwis. The chocolate is your planned treat — no biscuits needed."},
+      {label:"B", items:[I('wpi1','1 scoop WPI shake'), I('banana'), I('pb15')], note:"Banana or 2 kiwis."},
       {label:"C", items:[I('wpi1','1 scoop WPI shake'), I('popcorn40')], note:"Buy the multipack — the bag is the portion."},
       {label:"D", items:[I('muffin1'), I('wpi1','1 scoop WPI shake')]},
     ]},
@@ -368,21 +370,23 @@ const plans = {
 /* ---------- GUIDE ---------- */
 const guide = [
   {title:"Daily targets", rows:[
-    {name:"Gym days", note:"Mon · Wed · Fri · Sat", dose:"2,250 kcal · 210P", c:"green"},
-    {name:"Rest days", note:"Tue · Thu · Sun", dose:"1,900 kcal · 200P", c:"green"},
+    {name:"Gym days", note:"Mon · Wed · Fri", dose:"2,250 kcal · 210P", c:"green"},
+    {name:"Rest days", note:"Tue · Thu · Sat · Sun (and every day until the clinic clears training, ~8 Jan)", dose:"1,900 kcal · 200P", c:"green"},
+    {name:"Weekly average", note:"3 gym + 4 rest days. About 0.4 kg a week against your ~2,500 kcal burn. Goal: 88 kg by 30 Apr.", dose:"~2,070 kcal · 204P", c:"green"},
     {name:"Macro split", note:"Gym ≈ 38% protein · 45% carbs · 16% fat. Rest ≈ 44% protein · 38% carbs · 19% fat. Live split shows on the Meals tab.", dot:"purple"},
   ]},
   {title:"Rules", rows:[
     {name:"Protein first", note:"Eat the protein part of each meal first. Never skip a shake, even when not hungry.", dot:"accent"},
     {name:"Water 3L+", note:"Every day. Spread it out — more on gym days.", dot:"blue"},
     {name:"4 meals", note:"Moderate size, lower fat per meal. Stop at comfortably full.", dot:"accent"},
-    {name:"Weigh-in weekly", note:"Monday morning, after the toilet, before food. Same conditions every week.", dot:"purple"},
+    {name:"Weigh-in weekly", note:"Sunday 7:15am, after the toilet, before food. Judge progress on two-week averages, not single weigh-ins.", dot:"purple"},
     {name:"Cardio is a bonus", note:"Walks or cardio any day you feel like it. Not counted in the numbers — skipping never puts you behind.", dot:"orange"},
     {name:"Night cravings", note:"Move Meal 3's shake to after dinner — mix the chocolate WPI thick like a pudding.", dot:"orange"},
+    {name:"Biscuit rule", note:"No Malt-O-Milk biscuits in the house or the office. Never skip Meal 2 — skipped meals are what lead to them.", dot:"red"},
   ]},
   {title:"Training time", rows:[
-    {name:"Morning session", note:"Have the shake from Meal 3 before the gym, then Meal 1 as normal. Rest of Meal 3 mid-afternoon.", dot:"accent"},
-    {name:"Evening session", note:"Meal 3 at ~4–5pm is pre-workout. Dinner is post-workout.", dot:"accent"},
+    {name:"Gym mornings (6:30)", note:"Train fasted: water or black coffee. Meal 1 within ~90 minutes after the session. Totals don't change.", dot:"accent"},
+    {name:"Feeling flat or reps dropping?", note:"Have 1 scoop WPI + 2 kiwis at 6:00 and take that part out of Meal 3 (leave the cream of rice and peanut butter for the afternoon).", dot:"accent"},
   ]},
   {title:"Fruit swaps · ≈ 1 banana", rows:[
     {name:"Banana", note:"1 medium", dose:"~100 kcal", c:"blue"},
@@ -396,6 +400,7 @@ const guide = [
     {name:"Almonds or cashews", note:"15g", dose:"~90 kcal", c:"orange"},
     {name:"Reduced-fat cheese slices", note:"2 slices (~40g) — e.g. 'light' or 'so light' sliced cheese", dose:"~100 kcal", c:"orange"},
     {name:"Lindt 70–75% dark chocolate", note:"2 squares (~20g) — nice after dinner instead of the olive oil", dose:"~115 kcal", c:"orange"},
+    {name:"Old Town white coffee sachet", note:"1 sachet replaces the chocolate that day", dose:"~135 kcal", c:"orange"},
   ]},
   {title:"Carb swaps", rows:[
     {name:"Lunch rice", note:"Always the full 250g garlic rice pouch — no waste", dose:"1 pouch", c:"blue"},
@@ -479,7 +484,7 @@ const groceries = [
   {category:"Protein", items:[
     {name:"Chicken breast", qty:"~2.5 kg raw", note:"Lunch every day + most dinners"},
     {name:"Lean beef (steak or 5-star mince)", qty:"~800g raw", note:"2–3 dinners"},
-    {name:"Amino Z WPI", qty:"~550g", note:"~18 scoops/week"},
+    {name:"Amino Z WPI", qty:"~700g", note:"~17 scoops/week (39.4g a scoop)"},
     {name:"Greek yoghurt", qty:"~1 kg", note:"Rest-day Meal 1 + yoghurt bowls"},
     {name:"Salmon (optional)", qty:"~300g", note:"1–2 dinners if you want it"},
     {name:"Muscle Chef meals", qty:"1–2", note:"Backup lunches"},
@@ -494,8 +499,7 @@ const groceries = [
     {name:"Frozen sweet potato fries or straight-cut chips", qty:"~1 kg bag", note:"Weigh frozen: 160g gym dinner · 130g rest dinner · 110g with omelette"},
     {name:"All-Bran Flakes (wheat or honey almond)", qty:"1 box", note:"40% of the cereal mix"},
     {name:"Crunchy Nut", qty:"1 box", note:"60% of the cereal mix"},
-    {name:"Cream of rice", qty:"1 box", note:"Gym-day pre-workout"},
-    {name:"Rice cakes", qty:"1 pack", note:"Office snack"},
+    {name:"Cream of rice", qty:"1 box", note:"Gym-day afternoon (Meal 3)"},
     {name:"Bread (white, wholegrain, sourdough or Lebanese)", qty:"1 pack", note:"Omelette dinners"},
     {name:"Popcorn multipack (small bags)", qty:"1 pack", note:"Lightly salted or sweet & salty"},
   ]},
@@ -508,6 +512,7 @@ const groceries = [
   {category:"Fats", items:[
     {name:"Extra virgin olive oil", qty:"1 bottle", note:"10g at dinner"},
     {name:"Peanut butter", qty:"1 jar", note:"15g portions"},
+    {name:"Lindt 70% dark chocolate", qty:"1 block", note:"2 squares a day — rest-day Meal 3"},
   ]},
   {category:"Veg & Salad", items:[
     {name:"Frozen veg mix", qty:"2 bags", note:"Zero-prep dinners"},
@@ -533,7 +538,7 @@ const groceries = [
 function load(key, fallback){ try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch(e){ return fallback; } }
 function save(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
 
-const todayIsGym = [1,3,5,6].includes(new Date().getDay());
+const todayIsGym = [1,3,5].includes(new Date().getDay());
 let mealDay = todayIsGym ? "gym" : "rest";
 let suppDay = mealDay;
 const mealSel = load('np2_sel', {gym:{}, rest:{}});
